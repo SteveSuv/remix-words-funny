@@ -1,6 +1,5 @@
-/node_modules/
-/.react-router/
-/build/
+node_modules/
+/dist/
 *.tsbuildinfo
 .local
 .DS_Store

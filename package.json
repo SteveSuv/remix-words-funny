@@ -1,64 +1,19 @@
 {
+  "private": true,
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "npm run typecheck && cross-env NODE_ENV=production react-router build",
-    "dev": "react-router dev",
-    "fmt": "prettier -w .",
-    "start": "cross-env NODE_ENV=production PORT=3001 react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc"
-  },
-  "prettier": {
-    "plugins": [
-      "prettier-plugin-tailwindcss",
-      "prettier-plugin-organize-imports",
-      "prettier-plugin-packagejson"
-    ]
-  },
-  "dependencies": {
-    "@fontsource/merriweather": "^5.3.0",
-    "@heroui/react": "^3.2.6",
-    "@heroui/styles": "^3.2.6",
-    "@hookform/resolvers": "^5.9.1",
-    "@orpc/client": "^2.0.0-beta.32",
-    "@orpc/server": "^2.0.0-beta.32",
-    "@orpc/tanstack-query": "^2.0.0-beta.32",
-    "@react-router/fs-routes": "^8.4.0",
-    "@react-router/node": "^8.4.0",
-    "@react-router/serve": "^8.4.0",
-    "@tanstack/react-query": "^5.104.2",
-    "@tanstack/react-query-devtools": "^5.104.2",
-    "boring-avatars": "^2.0.4",
-    "cross-env": "^10.1.0",
-    "dayjs": "^1.11.23",
-    "drizzle-orm": "^1.0.0-rc.4",
-    "isbot": "^5.2.2",
-    "jotai": "^3.0.1",
-    "jsonwebtoken": "^9.0.3",
-    "lucide-react": "^1.55.0",
-    "nodemailer": "^10.1.0",
-    "postgres": "^3.4.9",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "react-hook-form": "^7.90.0",
-    "react-infinite-scroll-hook": "^6.0.1",
-    "react-router": "^8.4.0",
-    "usehooks-ts": "^3.1.1",
-    "zod": "^4.6.7"
+    "dev": "vp run -r --parallel dev",
+    "build": "vp check && vp -C apps/web build && vp -C apps/server pack",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env --env-file-if-exists=apps/server/.env dist/index.mjs",
+    "check": "vp check",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "prepare": "vp config"
   },
   "devDependencies": {
-    "@react-router/dev": "^8.4.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "prettier": "^3.9.10",
-    "prettier-plugin-organize-imports": "^4.3.0",
-    "prettier-plugin-packagejson": "^3.0.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4"
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

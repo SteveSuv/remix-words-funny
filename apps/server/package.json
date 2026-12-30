@@ -1,0 +1,28 @@
+{
+  "name": "@apps/server",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./router": "./src/router/index.ts"
+  },
+  "scripts": {
+    "dev": "vpx --watch --env-file-if-exists=.env src/index.ts",
+    "pack": "vp pack"
+  },
+  "dependencies": {
+    "@hono/node-server": "catalog:",
+    "@orpc/server": "catalog:",
+    "@packages/shared": "workspace:*",
+    "dayjs": "catalog:",
+    "drizzle-orm": "catalog:",
+    "hono": "catalog:",
+    "jsonwebtoken": "catalog:",
+    "nodemailer": "catalog:",
+    "postgres": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

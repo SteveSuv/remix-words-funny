@@ -1,0 +1,42 @@
+{
+  "name": "@apps/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build"
+  },
+  "dependencies": {
+    "@fontsource/merriweather": "catalog:",
+    "@heroui/react": "catalog:",
+    "@heroui/styles": "catalog:",
+    "@hookform/resolvers": "catalog:",
+    "@orpc/client": "catalog:",
+    "@orpc/tanstack-query": "catalog:",
+    "@packages/shared": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-query-devtools": "catalog:",
+    "boring-avatars": "catalog:",
+    "dayjs": "catalog:",
+    "jotai": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-hook-form": "catalog:",
+    "react-infinite-scroll-hook": "catalog:",
+    "react-router": "catalog:",
+    "usehooks-ts": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@apps/server": "workspace:*",
+    "@orpc/server": "catalog:",
+    "@rolldown/plugin-babel": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "babel-plugin-react-compiler": "catalog:",
+    "tailwindcss": "catalog:"
+  }
+}

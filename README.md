@@ -14,33 +14,23 @@ WordsFunny 是一个简单、免费、开源的英语单词学习网站，围绕
 
 ## 技术栈
 
-| 分类       | 技术                                                    |
-| ---------- | ------------------------------------------------------- |
-| 前端       | React, React Router, Vite, HeroUI, Tailwind CSS, Lucide |
-| 请求       | oRPC, TanStack Query                                    |
-| 状态与表单 | Jotai, React Hook Form, Zod                             |
-| 服务端     | oRPC Server, JSON Web Token, Nodemailer                 |
-| 数据库     | PostgreSQL, Drizzle ORM                                 |
+| 分类       | 技术                                                          |
+| ---------- | ------------------------------------------------------------- |
+| 工具链     | Vite+, pnpm Workspace                                         |
+| 前端       | React 19 (React Compiler), React Router, HeroUI, Tailwind CSS |
+| 请求与状态 | oRPC, TanStack Query, Jotai, React Hook Form, Zod             |
+| 服务端     | Hono, oRPC Server, JSON Web Token, Nodemailer                 |
+| 数据库     | PostgreSQL, Drizzle ORM                                       |
 
 ## 项目结构
 
 ```text
-app/
-  .server/
-    common/        服务端公共能力
-    db/            数据库连接、表结构和初始化 SQL
-    router/        服务端接口
-    server.ts      /rpc 请求入口
-  common/          公共常量、类型、表单校验和请求客户端
-  components/
-    global/        全局弹窗、设置、个人资料、移动端抽屉
-    layout/        单词书栏、词表栏、单词详情栏
-    common/        通用组件
-  hooks/           业务 hooks
-  routes/          路由文件
-public/
-  books/           单词书封面
-  favicon.svg      网站图标
+apps/
+  web/             纯 SPA 前端（Vite+ + React Router）
+  server/          Hono + oRPC 后端（vp pack 打包为单文件，同时托管前端静态资源）
+packages/
+  shared/          前后端共享常量、类型与表单校验
+dist/              生产构建产物（index.mjs + public/，无需 node_modules 即可运行）
 ```
 
 ## 开发指南
@@ -48,7 +38,7 @@ public/
 ### 1. 安装依赖
 
 ```sh
-npm install
+pnpm install
 ```
 
 ### 2. 准备数据库
@@ -68,7 +58,7 @@ docker run -d \
 
 ### 3. 配置环境变量
 
-在项目根目录创建 `.env`：
+在 `apps/server/` 目录下创建 `.env`（参考 `apps/server/.env.example`）：
 
 ```env
 DATABASE_URL="postgresql://postgres:your_password@localhost:5432/wordsfunny"
@@ -78,13 +68,13 @@ EMAIL_SERVER_ADDRESS="your_email@163.com"
 EMAIL_SERVER_PASS="your_smtp_authorization_code"
 ```
 
-`EMAIL_SERVER_ADDRESS` 和 `EMAIL_SERVER_PASS` 可选，是用于发送注册和重设密码验证码。
-当前代码默认使用 `smtp.163.com`，如果使用其他邮件服务，需要同步调整 `app/.server/common/mail.ts`。
+`EMAIL_SERVER_ADDRESS` 和 `EMAIL_SERVER_PASS` 可选，用于发送注册和重设密码验证码。
+当前代码默认使用 `smtp.163.com`，如果使用其他邮件服务，需要同步调整 `apps/server/src/common/mail.ts`。
 
 ### 4. 初始化表结构
 
 ```sh
-psql "postgresql://postgres:your_password@localhost:5432/wordsfunny" -f app/.server/db/init.sql
+psql "postgresql://postgres:your_password@localhost:5432/wordsfunny" -f apps/server/src/db/init.sql
 ```
 
 ### 5. 导入词库数据
@@ -101,10 +91,10 @@ Book -> Word -> Translation / Phrase / Sentence / Synonym / Cognate
 
 ### 6. 启动项目
 
-本地调试：
+本地开发（同时启动前端与后端，前端代理 `/rpc`）：
 
 ```sh
-npm run dev
+pnpm dev
 ```
 
 默认访问地址：
@@ -113,9 +103,15 @@ npm run dev
 http://localhost:3001
 ```
 
-生产构建与启动：
+代码检查与格式化：
 
 ```sh
-npm run build
-npm run start
+pnpm check
+```
+
+生产构建与启动（构建产物在根目录 `dist/`，部署只需拷贝 `dist/` 与 `.env`）：
+
+```sh
+pnpm build
+pnpm start
 ```

@@ -1,0 +1,49 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+minimumReleaseAgeExclude:
+  - "@hookform/resolvers@7.1.1"
+  - isbot@5.2.11
+  - lucide-react@1.97.0
+  - hono@5.0.7
+catalog:
+  "@fontsource/merriweather": ^6.0.1
+  "@heroui/react": ^3.2.9
+  "@heroui/styles": ^3.2.9
+  "@hono/node-server": ^2.2.0
+  "@hookform/resolvers": ^7.1.1
+  "@orpc/client": 2.0.0-beta.55
+  "@orpc/server": ^2.0.0-beta.55
+  "@orpc/tanstack-query": ^2.0.0-beta.55
+  "@rolldown/plugin-babel": ^0.3.2
+  "@tailwindcss/vite": ^4.3.5
+  "@tanstack/react-query": ^5.109.0
+  "@tanstack/react-query-devtools": ^5.109.0
+  "@types/jsonwebtoken": ^9.0.10
+  "@types/node": ^26.6.12
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  "@vitejs/plugin-react": ^6.4.0
+  babel-plugin-react-compiler: ^1.0.0
+  boring-avatars: ^2.0.4
+  dayjs: ^2.0.0-alpha.4
+  drizzle-orm: 1.0.0-rc.6
+  hono: ^5.0.7
+  jotai: ^3.1.1
+  jsonwebtoken: ^9.0.3
+  lucide-react: ^1.97.0
+  nodemailer: ^11.4.1
+  postgres: ^4.4.0
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  react-hook-form: ^8.0.0-beta.6
+  react-infinite-scroll-hook: ^6.0.1
+  react-router: ^8.5.5
+  tailwindcss: ^4.3.5
+  typescript: ^7.2.0-dev.20261217.1
+  usehooks-ts: ^3.1.1
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
+  zod: ^4.6.7
+overrides:
+  vite@*: "catalog:"

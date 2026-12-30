@@ -1,28 +1,36 @@
-import { reactRouter } from "@react-router/dev/vite";
-import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "vite";
+import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  server: { port: 3001, strictPort: true },
-  resolve: { tsconfigPaths: true },
-  plugins: [tailwindcss(), reactRouter()],
-  environments: {
-    client: {
-      build: {
-        rolldownOptions: {
-          output: {
-            codeSplitting: {
-              groups: [
-                {
-                  name: "ui",
-                  tags: ["$initial"],
-                  test: /node_modules\/(?:@heroui\/|react-aria(?:-components)?\/|react-stately\/|@react-aria\/|@react-stately\/|@react-types\/|@internationalized\/|tailwind-variants\/)/,
-                },
-              ],
-            },
-          },
+  staged: {
+    "*": "vp check --fix --no-error-on-unmatched-pattern",
+  },
+  fmt: {
+    ignorePatterns: ["**/node_modules/**", "dist/**", "pnpm-lock.yaml"],
+    sortImports: true,
+    sortPackageJson: true,
+    sortTailwindcss: {
+      stylesheet: "./apps/web/src/global.css",
+      functions: ["cn"],
+    },
+  },
+  lint: {
+    plugins: ["typescript", "unicorn", "oxc", "import"],
+    ignorePatterns: ["**/node_modules/**", "dist/**"],
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+    overrides: [
+      {
+        files: ["apps/web/**"],
+        plugins: ["react"],
+      },
+      {
+        files: ["apps/server/**"],
+        env: {
+          node: true,
         },
       },
-    },
+    ],
   },
 });
