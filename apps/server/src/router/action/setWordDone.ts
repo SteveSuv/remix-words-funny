@@ -1,7 +1,9 @@
+import { ORPCError } from "@orpc/server";
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { p } from "../../common/orpc";
+import { getPgError } from "../../common/pgError";
 import { db } from "../../db";
 import { UsersToWords } from "../../db/schema";
 
@@ -27,15 +29,22 @@ const removeWordDonePrepare = db
 export const setWordDone = p.auth
   .input(
     z.object({
-      wordSlug: z.string(),
+      wordSlug: z.string().min(1),
       isDone: z.boolean(),
     }),
   )
   .handler(async ({ context: { userId }, input: { wordSlug, isDone } }) => {
-    if (isDone) {
-      await addWordDonePrepare.execute({ userId, wordSlug });
-      return;
-    }
+    try {
+      if (isDone) {
+        await addWordDonePrepare.execute({ userId, wordSlug });
+        return;
+      }
 
-    await removeWordDonePrepare.execute({ userId, wordSlug });
+      await removeWordDonePrepare.execute({ userId, wordSlug });
+    } catch (error) {
+      if (getPgError(error)?.code === "23503") {
+        throw new ORPCError("NOT_FOUND", { message: "单词不存在" });
+      }
+      throw error;
+    }
   });

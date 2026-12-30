@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
 import { updatePasswordForm } from "@packages/shared";
-import { eq } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 import { hashPassword } from "../../common/crypto";
 import { p } from "../../common/orpc";
@@ -17,7 +17,7 @@ export const updatePassword = p.unAuth
       const [updatedUser] = await tx
         .update(User)
         .set({ password: hashPassword(password) })
-        .where(eq(User.email, email))
+        .where(sql`lower(${User.email}) = ${email}`)
         .returning({ id: User.id });
 
       if (!updatedUser) {

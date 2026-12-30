@@ -1,15 +1,25 @@
 import { z } from "zod";
 
 // 基础字段
-export const email = z.email("无效的邮箱格式");
+export const email = z.string().trim().toLowerCase().pipe(z.email("无效的邮箱格式"));
 
 export const password = z.string().min(8, "密码长度不能少于8位").max(30, "密码长度不能多于30位");
 
-export const verifyCode = z.string().regex(/^\d{6}$/, "验证码为6位数字");
+export const verifyCode = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/, "验证码为6位数字");
 
-export const name = z.string().min(3, "名字长度不能少于3位").max(16, "名字长度不能多于16位");
+export const name = z.string().trim().min(3, "名字长度不能少于3位").max(16, "名字长度不能多于16位");
 
-export const comment = z.string().min(3, "评论长度不能少于3位").max(1000, "评论长度不能多于1000位");
+export const comment = z
+  .string()
+  .trim()
+  .min(3, "评论长度不能少于3位")
+  .max(1000, "评论长度不能多于1000位");
+
+export const verifyCodeScene = z.enum(["signUp", "resetPassword"]);
+export type VerifyCodeScene = z.infer<typeof verifyCodeScene>;
 
 const updatePasswordFormFields = {
   email,

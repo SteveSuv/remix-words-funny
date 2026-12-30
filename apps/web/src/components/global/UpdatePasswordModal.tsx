@@ -113,7 +113,7 @@ export function UpdatePasswordModal() {
                   {isPending ? <Spinner size="sm" /> : "提交"}
                 </Button>
                 <div className="flex w-full gap-2">
-                  <SendVerifyCodeButton form={form} />
+                  <SendVerifyCodeButton form={form} scene="resetPassword" />
                   <Button
                     variant="tertiary"
                     fullWidth

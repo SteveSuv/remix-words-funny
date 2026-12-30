@@ -6,6 +6,10 @@ import { p } from "../../common/orpc";
 import { db } from "../../db";
 import { Book, UsersToWords, Word } from "../../db/schema";
 
+function escapeLikePattern(value: string) {
+  return value.replaceAll("\\", "\\\\").replaceAll("%", "\\%").replaceAll("_", "\\_");
+}
+
 const getWordsOfKeywordWithProgressPrepare = db
   .select({
     Book,
@@ -37,15 +41,19 @@ const getWordsOfKeywordPrepare = db
 export const getWordsOfKeyword = p.public
   .input(
     z.object({
-      keyword: z.string(),
+      keyword: z.string().trim().max(100),
       cursor: z.number().int().min(0).default(0),
     }),
   )
   .handler(async ({ context: { userId }, input: { keyword, cursor } }) => {
+    if (!keyword) {
+      return { wordsOfKeyword: [], nextCursor: undefined };
+    }
+
     const rows = await (
       userId ? getWordsOfKeywordWithProgressPrepare : getWordsOfKeywordPrepare
     ).execute({
-      keyword: `%${keyword.trim().toLowerCase()}%`,
+      keyword: `%${escapeLikePattern(keyword.toLowerCase())}%`,
       userId: userId ?? 0,
       offset: PAGE_SIZE * cursor,
       limit: PAGE_SIZE + 1,

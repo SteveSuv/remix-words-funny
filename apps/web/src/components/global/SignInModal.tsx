@@ -15,7 +15,7 @@ import { signInForm } from "@packages/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAtom, useSetAtom } from "jotai";
 
-import { invalidateAuthDependentQueries } from "~/common/authCache";
+import { onSignedIn } from "~/common/authCache";
 import { orpc } from "~/common/orpcClient";
 import {
   isSignInModalOpenAtom,
@@ -53,11 +53,12 @@ export function SignInModal() {
           <Modal.Dialog>
             <Modal.CloseTrigger />
             <Form
+              validationBehavior="aria"
               onSubmit={form.handleSubmit(async (data) => {
                 await signInMutation.mutateAsync(data);
                 toast.success("登录成功");
                 close();
-                await invalidateAuthDependentQueries(queryClient);
+                await onSignedIn(queryClient);
               })}
             >
               <Modal.Header>

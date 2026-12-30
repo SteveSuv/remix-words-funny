@@ -13,7 +13,7 @@ import { User } from "../../db/schema";
 const signInGetUserByEmailPrepare = db
   .select()
   .from(User)
-  .where(eq(User.email, sql.placeholder("email")))
+  .where(sql`lower(${User.email}) = ${sql.placeholder("email")}`)
   .limit(1)
   .prepare("signIn.getUserByEmail");
 

@@ -123,6 +123,10 @@ function CommentItem({
   async function saveEdit() {
     const trimmedContent = draftContent.trim();
     if (trimmedContent.length < 3 || updateCommentMutation.isPending) return;
+    if (trimmedContent === content) {
+      setIsEditOpen(false);
+      return;
+    }
 
     await updateCommentMutation.mutateAsync({
       postId,

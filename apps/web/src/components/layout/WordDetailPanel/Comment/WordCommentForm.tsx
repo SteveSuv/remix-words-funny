@@ -55,28 +55,30 @@ export function WordCommentForm() {
         })}
       >
         <Fieldset.Group className="flex flex-col gap-4">
-          <TextField
-            isDisabled={!isLogin}
-            variant="secondary"
-            fullWidth
-            isInvalid={!!form.formState.errors.comment}
-          >
+          <TextField variant="secondary" fullWidth isInvalid={!!form.formState.errors.comment}>
             <TextArea
               {...form.register("comment")}
+              className={!isLogin ? "cursor-pointer" : undefined}
               readOnly={!isLogin}
               onClick={() => {
                 if (!isLogin) setIsSignInModalOpen(true);
               }}
-              placeholder="留个评论"
+              placeholder={isLogin ? "留个评论" : "登录后发表评论"}
             />
             {form.formState.errors.comment?.message && (
               <FieldError>{form.formState.errors.comment.message}</FieldError>
             )}
           </TextField>
 
-          <Button fullWidth type="submit" isDisabled={isPending || !isLogin}>
-            {isPending ? <Spinner size="sm" /> : "提交"}
-          </Button>
+          {isLogin ? (
+            <Button fullWidth type="submit" isDisabled={isPending}>
+              {isPending ? <Spinner size="sm" /> : "提交"}
+            </Button>
+          ) : (
+            <Button fullWidth variant="outline" onPress={() => setIsSignInModalOpen(true)}>
+              登录后评论
+            </Button>
+          )}
         </Fieldset.Group>
       </Form>
     </div>

@@ -80,7 +80,7 @@ export function BookWordsList() {
 
   useEffect(() => {
     topRef.current?.scrollIntoView({ block: "end" });
-  }, [bookSlug, topRef]);
+  }, [bookSlug, listTab]);
 
   function renderEnd() {
     if (wordsQuery.isFetchingNextPage) {

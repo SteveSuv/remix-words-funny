@@ -5,9 +5,16 @@ import { useSetAtom } from "jotai";
 import { LogOut } from "lucide-react";
 import { useState } from "react";
 
-import { invalidateAuthDependentQueries } from "~/common/authCache";
+import { onSignedOut } from "~/common/authCache";
 import { orpc } from "~/common/orpcClient";
-import { isSettingModalOpenAtom, listTabAtom } from "~/common/store";
+import {
+  isManageBooksModalOpenAtom,
+  isNoticeModalOpenAtom,
+  isProfileModalOpenAtom,
+  isSettingModalOpenAtom,
+  listTabAtom,
+  profileUserIdAtom,
+} from "~/common/store";
 import { LuIcon } from "~/components/common/LuIcon";
 import { useMyUserInfo } from "~/hooks/useMyUserInfo";
 
@@ -16,6 +23,10 @@ export function SignOutButton() {
   const queryClient = useQueryClient();
   const setIsSettingModalOpen = useSetAtom(isSettingModalOpenAtom);
   const setListTab = useSetAtom(listTabAtom);
+  const setIsNoticeModalOpen = useSetAtom(isNoticeModalOpenAtom);
+  const setIsManageBooksModalOpen = useSetAtom(isManageBooksModalOpenAtom);
+  const setIsProfileModalOpen = useSetAtom(isProfileModalOpenAtom);
+  const setProfileUserId = useSetAtom(profileUserIdAtom);
 
   const { isLogin } = useMyUserInfo();
 
@@ -52,8 +63,12 @@ export function SignOutButton() {
                     await signOutMutation.mutateAsync();
                     state.close();
                     setIsSettingModalOpen(false);
+                    setIsNoticeModalOpen(false);
+                    setIsManageBooksModalOpen(false);
+                    setIsProfileModalOpen(false);
+                    setProfileUserId(null);
                     setListTab(ListTabType.ALL);
-                    await invalidateAuthDependentQueries(queryClient);
+                    await onSignedOut(queryClient);
                     toast.success("已登出");
                   }}
                 >

@@ -7,6 +7,7 @@ import type {
 export type ServerContext = RequestHeadersHandlerPluginContext &
   ResponseHeadersHandlerPluginContext & {
     userId?: number;
+    requestId?: string;
   };
 
 export const orpc = os.$context<ServerContext>();

@@ -29,7 +29,7 @@ export function ManageBooksModal() {
   const queryClient = useQueryClient();
   const { isLogin } = useMyUserInfo();
   const allBooksQuery = useQuery(orpc.loader.getAllBooks.queryOptions());
-  const starBooksQuery = useQuery(orpc.loader.getStarBooks.queryOptions());
+  const starBooksQuery = useQuery(orpc.loader.getStarBooks.queryOptions({ enabled: isLogin }));
   const setStarBooksMutation = useMutation(orpc.action.setStarBooks.mutationOptions());
   const state = useOverlayState({
     isOpen,

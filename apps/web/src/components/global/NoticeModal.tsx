@@ -100,7 +100,13 @@ export function NoticeModal() {
   const [selectedNoticeIds, setSelectedNoticeIds] = useState<Set<number>>(new Set());
   const { isLogin, userId } = useMyUserInfo();
   const queryClient = useQueryClient();
-  const state = useOverlayState({ isOpen, onOpenChange: setIsOpen });
+  const state = useOverlayState({
+    isOpen,
+    onOpenChange: (nextIsOpen) => {
+      setIsOpen(nextIsOpen);
+      if (!nextIsOpen) setSelectedNoticeIds(new Set());
+    },
+  });
   const noticeQueryKey = [...orpc.loader.getNotices.key({ type: "infinite" }), userId ?? null];
 
   const noticesQuery = useInfiniteQuery(

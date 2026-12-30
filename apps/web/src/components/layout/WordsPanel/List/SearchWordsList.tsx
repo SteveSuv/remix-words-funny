@@ -2,7 +2,6 @@ import { Skeleton, Spinner } from "@heroui/react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import useInfiniteScroll from "react-infinite-scroll-hook";
-import { useParams } from "react-router";
 
 import { orpc } from "~/common/orpcClient";
 import { Empty } from "~/components/common/Empty";
@@ -13,8 +12,6 @@ import { useMyUserInfo } from "~/hooks/useMyUserInfo";
 import { WordListItem } from "./WordListItem";
 
 export function SearchWordsList() {
-  const { bookSlug = "" } = useParams<{ bookSlug: string }>();
-
   const { searchWord } = useDebounceSearchWord();
   const { isLogin } = useMyUserInfo();
   const { isMobile } = useMobile();
@@ -43,7 +40,7 @@ export function SearchWordsList() {
 
   useEffect(() => {
     topRef.current?.scrollIntoView({ block: "end" });
-  }, [bookSlug, topRef]);
+  }, [searchWord]);
 
   function renderContent() {
     if (allWords.length === 0) {

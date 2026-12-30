@@ -35,9 +35,14 @@ export const getStudyCalendar = p.public
       getProfilePrepare.execute({ userId }),
       getStudyCalendarPrepare.execute({
         userId,
-        // Raw prepared-query placeholders bypass Drizzle's timestamp encoder.
-        startAt: dayjs().subtract(6, "month").startOf("day").toDate().toISOString(),
-        endAt: dayjs().add(1, "day").startOf("day").toDate().toISOString(),
+        // 多取前后各 1 天以兼容跨时区边界，前端按本地日期精确过滤
+        startAt: dayjs()
+          .subtract(6, "month")
+          .subtract(1, "day")
+          .startOf("day")
+          .toDate()
+          .toISOString(),
+        endAt: dayjs().add(2, "day").startOf("day").toDate().toISOString(),
       }),
     ]);
 

@@ -11,11 +11,15 @@ import { useMyUserInfo } from "~/hooks/useMyUserInfo";
 import { BookPanelItem } from "./BookPanelItem";
 
 export function BooksPanelList() {
+  const { isLogin, query: userQuery } = useMyUserInfo();
   const allBooksQuery = useQuery(orpc.loader.getAllBooks.queryOptions());
-  const starBooksQuery = useQuery(orpc.loader.getStarBooks.queryOptions());
+  const starBooksQuery = useQuery(
+    orpc.loader.getStarBooks.queryOptions({
+      enabled: isLogin,
+    }),
+  );
   const { allBooks = [] } = allBooksQuery.data || {};
   const { starBooks = [] } = starBooksQuery.data || {};
-  const { isLogin, query: userQuery } = useMyUserInfo();
   const setIsManageBooksModalOpen = useSetAtom(isManageBooksModalOpenAtom);
   const setIsSignInModalOpen = useSetAtom(isSignInModalOpenAtom);
   const booksBySlug = new Map(allBooks.map((book) => [book.slug, book]));
